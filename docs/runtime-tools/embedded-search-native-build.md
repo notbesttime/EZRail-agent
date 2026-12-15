@@ -167,7 +167,7 @@ producer 仍可作为显式人工流程使用：在对应平台的 producer runn
 - 仓库归档与内网镜像同名、同 SHA-256，release plan 同时给出 `downloadUrl`（仅 `intranet`）与 `archivePath`；两种来源不能混用或互为失败兜底，任一路径校验失败都直接终止。
 - remote 资产使用 `resolveRemoteNativeSearchPrebuiltPlan`：Linux 与 desktop/SEA 同一 plan，macOS 保留 rg13；legacy rg13 的版本与摘要仍由 `native-search-tools-config.mjs` 唯一持有。
 - 两种来源在返回前都通过 `stageNativeSearchNotices` 在每个工具目录写入 `THIRD-PARTY-NOTICES.txt` 与 `SOURCES.json`（`binary.origin` 分别为 `intranet-mirror` / `repository-archive`），缓存命中也刷新；remote 组件在计算内容哈希前完成写入，因此组件归档自带材料。
-- 解包、定位与归档验真只有 `prebuilt-binary-extract.mjs` 一份实现，下载链路复用它；Windows 上 tar 参数统一使用正斜杠并优先相对 cwd 的归档路径，避免 GNU tar 把盘符当成远程主机。
+- 解包、定位与归档验真只有 `prebuilt-binary-extract.mjs` 一份实现，下载链路复用它；Windows ZIP 使用 `powershell.exe`，显式从该宿主的 `$PSHOME` 导入 `Microsoft.PowerShell.Archive`，避免环境中的 `PSModulePath` 让 Windows PowerShell 5.1 加载其他宿主版本的模块。错误必须终止解压。必须支持含空格、中文、单引号的路径、覆盖已有文件，并在归档损坏时立即失败；工程回归入口为 `pnpm test:engineering scripts/test/prebuilt-binary-extract.test.mjs`。其余 tar 参数统一使用正斜杠并优先相对 cwd 的归档路径，避免 GNU tar 把盘符当成远程主机。
 - producer 打包（`pack:native-search` / `ci:ensure-native-search-deps`）仍只打入二进制，保持与已固定 SHA-256 的归档逐字节可复现。
 
 ## 源码与依赖

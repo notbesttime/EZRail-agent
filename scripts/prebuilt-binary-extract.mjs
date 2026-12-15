@@ -39,13 +39,21 @@ export function extractPrebuiltArchive({ archivePath, archiveExt, extractDir, cw
   mkdirSync(extractDir, { recursive: true });
   if (archiveExt === "zip") {
     if (process.platform === "win32") {
+      // Bugfix: 裸 Expand-Archive 依赖进程的模块搜索路径，可能让 Windows PowerShell
+      // 5.1 加载 PowerShell 7 的 Archive 模块并触发 .NET ZIP API 重载绑定错误；
+      // 显式从当前宿主 $PSHOME 导入，避免跨宿主执行模块代码。
+      const command = [
+        "$ErrorActionPreference = 'Stop'",
+        "Import-Module -Name (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Archive/Microsoft.PowerShell.Archive.psd1') -Force -ErrorAction Stop",
+        `Expand-Archive -LiteralPath '${archivePath.replaceAll("'", "''")}' -DestinationPath '${extractDir.replaceAll("'", "''")}' -Force -ErrorAction Stop`,
+      ].join("; ");
       runCommand("powershell.exe", [
         "-NoProfile",
         "-NonInteractive",
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        `Expand-Archive -LiteralPath '${archivePath.replaceAll("'", "''")}' -DestinationPath '${extractDir.replaceAll("'", "''")}' -Force`,
+        command,
       ]);
       return;
     }

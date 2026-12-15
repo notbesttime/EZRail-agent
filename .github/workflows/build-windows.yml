@@ -29,14 +29,45 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Verify Windows archive extraction
+        run: pnpm test:engineering scripts/test/prebuilt-binary-extract.test.mjs
       - name: Build Windows desktop bundle
-        env:
-          PSModulePath: 'C:\Windows\System32\WindowsPowerShell\v1.0\Modules;C:\Program Files\WindowsPowerShell\Modules'
         run: pnpm bundle:desktop --os win --arch x64
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: powertree-windows-x64
+          name: ezrail-windows-x64
           path: |
             packages/desktop/dist/**
           if-no-files-found: error
+
+  checks:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: pnpm lint
+      - name: Architecture
+        if: ${{ !cancelled() }}
+        run: pnpm architecture:check --changed
+      - name: Check archive script formatting
+        if: ${{ !cancelled() }}
+        run: pnpm exec oxfmt --check scripts/prebuilt-binary-extract.mjs scripts/test/prebuilt-binary-extract.test.mjs

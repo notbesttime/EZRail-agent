@@ -6,10 +6,14 @@
 
 ## 相对上游的改动
 
-| 文件/目录 | 改动 | 日期 |
-|---|---|---|
-| `.github/workflows/build-windows.yml` | 新增：Windows x64 云端打包流水线（上游无 .github） | 2026-12-05 |
-| `MODIFICATIONS.md` | 新增：本文件，按 Apache-2.0 要求标注修改 | 2026-12-05 |
+| 文件/目录                                            | 改动                                                                                    | 日期       |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------- |
+| `.github/workflows/build-windows.yml`                | 新增：Windows x64 云端打包流水线（上游无 .github）                                      | 2026-12-05 |
+| `MODIFICATIONS.md`                                   | 新增：本文件，按 Apache-2.0 要求标注修改                                                | 2026-12-05 |
+| `scripts/prebuilt-binary-extract.mjs`                | Windows ZIP 显式从当前 `$PSHOME` 加载 Archive 模块，隔离 PowerShell 5.1/7 模块冲突      | 2026-12-16 |
+| `scripts/test/prebuilt-binary-extract.test.mjs`      | 新增真实 ZIP、模块污染、特殊路径、覆盖与损坏归档回归验证                                | 2026-12-16 |
+| `docs/runtime-tools/embedded-search-native-build.md` | 同步 Windows ZIP 解压契约和工程验证入口                                                 | 2026-12-16 |
+| `.github/workflows/build-windows.yml`                | 固定 VS2022 runner；新增解压回归和独立类型/Lint/架构检查；产物名改为 ezrail-windows-x64 | 2026-12-16 |
 
 ## 许可证与声明
 
