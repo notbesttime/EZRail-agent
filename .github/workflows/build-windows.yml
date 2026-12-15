@@ -30,6 +30,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Windows desktop bundle
+        env:
+          PSModulePath: 'C:\Windows\System32\WindowsPowerShell\v1.0\Modules;C:\Program Files\WindowsPowerShell\Modules'
         run: pnpm bundle:desktop --os win --arch x64
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
