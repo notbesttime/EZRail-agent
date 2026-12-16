@@ -40,10 +40,24 @@ node packages/pcb-mcp/scripts/render-evidence.mjs \
 | 桌面身份回归 | `pnpm test:engineering packages/desktop/test/desktopProductIdentity.test.ts` | 10 项通过                                     |
 | 锁文件一致性 | `pnpm install --lockfile-only --frozen-lockfile`                             | 通过（离线、未联网）                          |
 
+## Windows 品牌产物核对（run 49753377648）
+
+| 项       | 实测值                                                                                                                                                                             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CI 运行  | `completed / success`（`checks` 与 `windows` 两个作业均绿）                                                                                                                        |
+| Artifact | `ezrail-windows-x64`，478,310,428 B，已下载并解压到 D 盘                                                                                                                           |
+| 安装包   | `EZRail Preview-4.0.0-win-x64_TEST.exe`（202,342,553 B）；CI 默认 test 后端，故为 Preview 身份加 `_TEST` 后缀                                                                      |
+| 主程序   | `win-unpacked/EZRail Preview.exe`（246,302,208 B）                                                                                                                                 |
+| 版本资源 | 主程序 `ProductName=EZRail Preview`、`FileDescription=EZRail Preview`；安装包 `FileDescription=EZRail Desktop — based on ZCode`；`CompanyName=notbesttime`；`ProductVersion=4.0.0` |
+| 图标资源 | `resources/icon.png`、`icon_windows.png`、`tray_icon.ico` 与生成源 SHA-256 完全一致（原创 E 电源轨标）                                                                             |
+| 隔离启动 | 窗口标题 `EZRail`；常驻内存 266 MB；5 个子进程；数据写入 D 盘隔离目录（13 个文件 / 9.2 MB）；结束后无遗留进程                                                                      |
+
+**仍未验证**：交互式安装/升级/卸载、开始菜单与桌面快捷方式、AUMID 与 Explorer 右键菜单注册、Add/Remove Programs 条目、真实云端模型对话。需要正式身份时应以 `ZCODE_ENV=production` 构建（当前 CI 产物是 test 后端的 Preview 包）。
+
 ## 尚未验证（不得当作已完成）
 
 - **原生 EPRJ3**：无经验证解析器与样本，一律 `UNSUPPORTED_FORMAT`；本版本只读显式电源轨 JSON。
 - **真实云端模型**：桌面冒烟只用本地 mock Provider 验证了请求/响应用例，未声称接入真实供应商。
-- **Windows 安装包全链路**：CI 产出物需重新构建后，再核对 exe 元数据/图标、隔离 profile 启动、快捷方式与 AUMID；安装/升级/卸载与协议注册需单独冒烟。
+- **Windows 安装包全链路**：元数据、图标与隔离启动已核对（见上一节），但安装/升级/卸载、快捷方式 AUMID 与协议注册仍需单独冒烟。
 - **macOS / Linux 发布**：本轮只做 Windows 身份与图标，`icon.icns` 未替换。
 - **物理正确性**：模型不含过孔、焊盘、平面、电源内阻、温升、电流承载与电磁场，不能替代 EDA 或 SPICE 结论。
