@@ -208,6 +208,11 @@ import {
   runtimeUserDataPath,
   shouldUseElectronDefaultUserDataPath,
 } from "./desktopRuntimeEnv.js";
+import { readBootstrapDataBaseDirFromDisk } from "./desktopDataBaseDirBootstrap.js";
+import {
+  resolveDesktopProfileDirForDataBaseDir,
+  resolveDesktopSessionDataDirForDataBaseDir,
+} from "./desktopDataBaseDirPaths.js";
 import {
   disposeHostProcess,
   disposeHostProcessAndWait,
@@ -363,13 +368,24 @@ if (runtimeHomePath) {
   app.setPath("home", runtimeHomePath);
 }
 if (!shouldUseElectronDefaultUserDataPath) {
-  if (!runtimeUserDataPath || !runtimeSessionDataPath) {
-    throw new Error(
-      "Desktop runtime data paths are required when Electron default userData is disabled",
-    );
+  // 显式环境变量优先；否则设置里的“数据存储路径”也承载桌面壳缓存（Cache/GPUCache 与会话）。
+  const explicitProfileOverride = Boolean(
+    process.env.ZCODE_DESKTOP_USER_DATA_DIR?.trim() ||
+      process.env.ZCODE_DESKTOP_SESSION_DATA_DIR?.trim(),
+  );
+  const configuredDataBaseDir = readBootstrapDataBaseDirFromDisk();
+  if (configuredDataBaseDir && !explicitProfileOverride) {
+    app.setPath("userData", resolveDesktopProfileDirForDataBaseDir(configuredDataBaseDir));
+    app.setPath("sessionData", resolveDesktopSessionDataDirForDataBaseDir(configuredDataBaseDir));
+  } else {
+    if (!runtimeUserDataPath || !runtimeSessionDataPath) {
+      throw new Error(
+        "Desktop runtime data paths are required when Electron default userData is disabled",
+      );
+    }
+    app.setPath("userData", runtimeUserDataPath);
+    app.setPath("sessionData", runtimeSessionDataPath);
   }
-  app.setPath("userData", runtimeUserDataPath);
-  app.setPath("sessionData", runtimeSessionDataPath);
 }
 process.title = runtimeApplicationName;
 

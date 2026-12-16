@@ -1,28 +1,18 @@
 import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
 import { setDataBaseDir } from "@zcode/services/node";
 import { ZCODE_CREDENTIALS_FILE_ENV } from "@zcode/shared/credential-security";
+import {
+  extractBootstrapDataBaseDir,
+  resolveBootstrapSettingsFile,
+} from "./desktopDataBaseDirPaths.js";
 
-export function resolveBootstrapSettingsFile(homePath: string = homedir()): string {
-  return join(homePath, ".zcode", "v2", "setting.json");
-}
+// 兼容既有导入点；实现集中在纯路径模块，便于工程测试且不加载 Electron/services。
+export {
+  extractBootstrapDataBaseDir,
+  resolveBootstrapSettingsFile,
+} from "./desktopDataBaseDirPaths.js";
 
-export function extractBootstrapDataBaseDir(rawValue: unknown): string | null {
-  if (!rawValue || typeof rawValue !== "object") {
-    return null;
-  }
-
-  const dataBaseDir = (rawValue as { dataBaseDir?: unknown }).dataBaseDir;
-  if (typeof dataBaseDir !== "string") {
-    return null;
-  }
-
-  const trimmed = dataBaseDir.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-
-function readBootstrapDataBaseDirFromDisk(
+export function readBootstrapDataBaseDirFromDisk(
   settingsFile: string = resolveBootstrapSettingsFile(),
 ): string | null {
   if (!existsSync(settingsFile)) {
