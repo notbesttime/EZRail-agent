@@ -1,0 +1,47 @@
+{
+  "project": "demo-board",
+  "rails": [
+    {
+      "name": "3V3",
+      "voltage_v": 3.3,
+      "current_a": 2,
+      "margin_pct": 5,
+      "temp_c": 25,
+      "segments": [
+        {
+          "name": "U3->C1",
+          "length_mm": 50,
+          "width_mm": 0.2,
+          "thickness_um": 35,
+          "layer": "top"
+        }
+      ]
+    },
+    {
+      "name": "5V",
+      "voltage_v": 5,
+      "current_a": 0.3,
+      "margin_pct": 5,
+      "temp_c": 25,
+      "segments": [
+        {
+          "name": "J1->U3",
+          "length_mm": 30,
+          "width_mm": 0.5,
+          "thickness_um": 35,
+          "layer": "top"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "ref": "U1",
+      "value": "AMS1117-3.3"
+    },
+    {
+      "ref": "C1",
+      "value": "10uF"
+    }
+  ]
+}

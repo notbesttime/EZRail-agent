@@ -1,4 +1,22 @@
-# ZCode
+# EZRail
+
+> 面向嘉立创 EDA 的**电源 / PDN 专精**桌面 Agent。本仓库基于 [ZCode](https://github.com/zcode-ai/zcode)（Apache-2.0）的 Electron + TypeScript/React 源码 fork，并新增**独立 TypeScript PCB MCP**，不修改宿主 Agent Loop、MCP transport 与 CLI 内核。
+
+| 项         | 说明                                                                                                                                                                                         |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 桌面产品   | `EZRail`（正式身份 `dev.ezrail.agent`）/ `EZRail Preview`（`dev.ezrail.agent.preview`）                                                                                                      |
+| 独立能力包 | [`@ezrail/pcb-mcp`](packages/pcb-mcp) —— Node 24 + TypeScript + MCP SDK，**不含 Python 运行时**                                                                                              |
+| 领域能力   | `import` 读取显式电源轨 JSON · `irdrop` 串联铜直流压降判定 · `ref-search` 离线参考索引                                                                                                       |
+| 验收       | [目标验收表](docs/ezrail/ACCEPTANCE.md) · 6 个进程级 HWEval 场景 · [演示视频](docs/ezrail/media/ezrail-hweval-demo.mp4)                                                                      |
+| 规格       | [PCB MCP v0](docs/ezrail/pcb-mcp-v0.md) · [桌面品牌 v0](docs/ezrail/desktop-branding-v0.md) · [视觉资源 v0](docs/ezrail/brand-assets-v0.md) · [证据演示 v0](docs/ezrail/evidence-demo-v0.md) |
+
+**明确边界**：只做显式 JSON 电源轨的矩形铜串联 DC 模型，不含过孔/焊盘/平面/温升/电流承载/电磁场；原生 EPRJ3 未支持（返回 `UNSUPPORTED_FORMAT`）；`ref-search` 只查内置离线 URL 索引，不联网、不推断许可证；工具全程只读，不改板、不写 EDA。
+
+**许可与归属**：本 fork 沿用 Apache-2.0（见 [LICENSE](LICENSE)）。上游 ZCode 及其商标归其权利人；EZRail 名称、图标与本文档中的领域实现为本仓库新增，见 [MODIFICATIONS.md](MODIFICATIONS.md)。
+
+---
+
+# ZCode（上游底座）
 
 <div align="center">
   <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />

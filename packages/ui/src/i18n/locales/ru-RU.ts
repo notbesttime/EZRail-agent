@@ -514,7 +514,7 @@ const ruRU: Record<string, string> = {
   "startPlan.recommendation.dismiss": "Больше не показывать",
   "occupationOnboarding.stepMode": "Режим интерфейса",
   "occupationOnboarding.modeTitle": "Выберите режим интерфейса",
-  "occupationOnboarding.modeDescription": "Как ZCode показывать свою работу?",
+  "occupationOnboarding.modeDescription": "Как EZRail показывать свою работу?",
   "occupationOnboarding.coding": "Режим разработки",
   "occupationOnboarding.codingDescription":
     "Хочу видеть код, вывод команд и подробности изменений на всех этапах разработки.",
@@ -572,22 +572,22 @@ const ruRU: Record<string, string> = {
   "occupationOnboarding.suggestionsDescription":
     "Показывать подсказки в новых диалогах. Нажмите, чтобы подставить в поле ввода.",
   "occupationOnboarding.close": "Выйти из мастера",
-  "startup.global.silent": "Запуск ZCode",
+  "startup.global.silent": "Запуск EZRail",
   "startup.global.upgrading": "Обновление локальных данных",
   "startup.global.initializing": "Инициализация локальных данных",
   "startup.global.waiting": "Ожидание подготовки базы данных",
   "startup.global.saving": "Сохранение обновлений",
   "startup.global.finishing": "Завершение запуска",
   "startup.global.servicesFailed":
-    "Локальные данные готовы, но сервисы приложения не запустились. Скопируйте диагностику, затем закройте и снова откройте ZCode.",
+    "Локальные данные готовы, но сервисы приложения не запустились. Скопируйте диагностику, затем закройте и снова откройте EZRail.",
   "startup.global.starting": "Подготовка локальных данных",
   "startup.global.preparing_host_storage": "Подготовка индекса задач",
   "startup.global.preparing_session_storage": "Подготовка истории чатов",
-  "startup.global.starting_services": "Запуск ZCode",
+  "startup.global.starting_services": "Запуск EZRail",
   "startup.global.ready": "Локальные данные готовы",
   "startup.global.failed": "Ошибка подготовки к запуску",
   "startup.global.help":
-    "ZCode откроется после завершения подготовки. При большой истории это может занять больше времени. Не закрывайте приложение.",
+    "EZRail откроется после завершения подготовки. При большой истории это может занять больше времени. Не закрывайте приложение.",
   "startup.global.diagnostic": "ID диагностики",
   "startup.global.copy": "Копировать диагностику",
   "startup.global.exportLogs": "Экспорт логов",
@@ -612,15 +612,15 @@ const ruRU: Record<string, string> = {
   "startup.global.error.open_failed":
     "Не удалось открыть базу данных. Проверьте, что папка данных существует и доступна, и повторите попытку.",
   "startup.global.error.lock_timeout":
-    "Истекло время ожидания блокировки записи базы данных. Возможно, данные обновляет другой процесс ZCode или CLI. Повторите после его завершения.",
+    "Истекло время ожидания блокировки записи базы данных. Возможно, данные обновляет другой процесс EZRail или CLI. Повторите после его завершения.",
   "startup.global.error.sql_failed":
     "Подготовка не завершена. Скопируйте диагностику и проверьте логи. Устраните проблему и повторите вручную. Приложение не будет повторять автоматически.",
   "startup.global.error.startup_status_timeout":
-    "Статус запуска не получен. Закройте и снова откройте ZCode. Если ошибка повторится, передайте диагностику в поддержку.",
+    "Статус запуска не получен. Закройте и снова откройте EZRail. Если ошибка повторится, передайте диагностику в поддержку.",
   "startup.global.error.transport_closed":
-    "Процесс подготовки завершился или отключился. Закройте и снова откройте ZCode, чтобы заново проверить записи миграций.",
+    "Процесс подготовки завершился или отключился. Закройте и снова откройте EZRail, чтобы заново проверить записи миграций.",
   "startup.global.error.unsupported_runtime":
-    "Настроенный агент не поддерживает подготовку хранилища. Восстановите встроенный агент и снова откройте ZCode.",
+    "Настроенный агент не поддерживает подготовку хранилища. Восстановите встроенный агент и снова откройте EZRail.",
 
   "startup.database.checking": "Проверка истории",
   "startup.database.waiting_for_lock": "Ожидание подготовки данных другим окном",
@@ -1532,14 +1532,14 @@ const ruRU: Record<string, string> = {
   "bots.deleteFailed": "Не удалось удалить бота: {error}",
 
   // Welcome / Login
-  "welcome.title": "Добро пожаловать в ZCode",
+  "welcome.title": "Добро пожаловать в EZRail",
   "welcome.username": "Имя пользователя",
   "welcome.password": "Пароль",
   "welcome.login": "Войти",
   "welcome.loggingIn": "Вход...",
   "welcome.loginFailed": "Не удалось войти",
-  "login.title": "Добро пожаловать в ZCode",
-  "login.description": "Подключите аккаунт, чтобы начать работу с ZCode",
+  "login.title": "Добро пожаловать в EZRail",
+  "login.description": "Подключите аккаунт, чтобы начать работу с EZRail",
   "login.oauth.activeProviderHint":
     "Текущий провайдер: {provider}. Повторный вход заменит текущую учётную запись.",
   "login.oauth.loadingProviders": "Загрузка провайдеров аккаунтов...",
@@ -1585,7 +1585,7 @@ const ruRU: Record<string, string> = {
   "app.currentTheme": "Текущая: {theme}",
   "app.login": "Подключиться",
   "app.logout": "Отключиться",
-  "logout.confirm.title": "Отключиться и перезапустить ZCode?",
+  "logout.confirm.title": "Отключиться и перезапустить EZRail?",
   "logout.confirm.descriptionWithRunningSessions":
     "Запущено сеансов: {count}. Отключение прервёт их и перезапустит приложение.",
   "logout.confirm.descriptionDefault":
@@ -2430,7 +2430,7 @@ const ruRU: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Фактический размер",
   "titleBar.menu.view.zoomIn": "Увеличить",
   "titleBar.menu.view.zoomOut": "Уменьшить",
-  "titleBar.menu.help.about": "О ZCode",
+  "titleBar.menu.help.about": "О EZRail",
   "titleBar.menu.help.checkForUpdates": "Проверить обновления",
   "titleBar.menu.help.feedback": "Обратная связь",
   "sidebar.menu.community": "Сообщество",

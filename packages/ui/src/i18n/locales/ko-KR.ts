@@ -502,7 +502,7 @@ const koKR: Record<string, string> = {
   "startPlan.recommendation.dismiss": "다시 표시하지 않기",
   "occupationOnboarding.stepMode": "UI 모드",
   "occupationOnboarding.modeTitle": "UI 모드 선택",
-  "occupationOnboarding.modeDescription": "ZCode가 작업을 어떻게 보여 주길 원하시나요?",
+  "occupationOnboarding.modeDescription": "EZRail가 작업을 어떻게 보여 주길 원하시나요?",
   "occupationOnboarding.coding": "코딩 모드",
   "occupationOnboarding.codingDescription":
     "개발 과정 전반에서 코드, 명령 출력, 변경 세부 정보를 보고 싶습니다.",
@@ -559,22 +559,22 @@ const koKR: Record<string, string> = {
   "occupationOnboarding.suggestionsDescription":
     "새 대화에 제안을 표시합니다. 클릭하면 입력창에 채워집니다.",
   "occupationOnboarding.close": "온보딩 종료",
-  "startup.global.silent": "ZCode 시작 중",
+  "startup.global.silent": "EZRail 시작 중",
   "startup.global.upgrading": "로컬 데이터 업그레이드 중",
   "startup.global.initializing": "로컬 데이터 초기화 중",
   "startup.global.waiting": "데이터베이스 준비 대기 중",
   "startup.global.saving": "업데이트 저장 중",
   "startup.global.finishing": "시작 마무리 중",
   "startup.global.servicesFailed":
-    "로컬 데이터는 준비되었지만 앱 서비스를 시작하지 못했습니다. 진단 정보를 복사한 후 ZCode를 종료하고 다시 여세요.",
+    "로컬 데이터는 준비되었지만 앱 서비스를 시작하지 못했습니다. 진단 정보를 복사한 후 EZRail를 종료하고 다시 여세요.",
   "startup.global.starting": "로컬 데이터 준비 중",
   "startup.global.preparing_host_storage": "작업 인덱스 준비 중",
   "startup.global.preparing_session_storage": "채팅 기록 준비 중",
-  "startup.global.starting_services": "ZCode 시작 중",
+  "startup.global.starting_services": "EZRail 시작 중",
   "startup.global.ready": "로컬 데이터 준비 완료",
   "startup.global.failed": "시작 준비 실패",
   "startup.global.help":
-    "준비가 끝나면 ZCode가 열립니다. 기록이 많으면 시간이 더 걸릴 수 있습니다. 앱을 계속 실행해 두세요.",
+    "준비가 끝나면 EZRail가 열립니다. 기록이 많으면 시간이 더 걸릴 수 있습니다. 앱을 계속 실행해 두세요.",
   "startup.global.diagnostic": "진단 ID",
   "startup.global.copy": "진단 정보 복사",
   "startup.global.exportLogs": "로그 내보내기",
@@ -599,15 +599,15 @@ const koKR: Record<string, string> = {
   "startup.global.error.open_failed":
     "데이터베이스를 열 수 없습니다. 데이터 디렉터리가 존재하고 액세스할 수 있는지 확인한 후 다시 시도하세요.",
   "startup.global.error.lock_timeout":
-    "데이터베이스 쓰기 잠금 대기 시간이 초과되었습니다. 다른 ZCode 또는 CLI 프로세스가 데이터를 업데이트하는 중일 수 있습니다. 완료된 후 다시 시도하세요.",
+    "데이터베이스 쓰기 잠금 대기 시간이 초과되었습니다. 다른 EZRail 또는 CLI 프로세스가 데이터를 업데이트하는 중일 수 있습니다. 완료된 후 다시 시도하세요.",
   "startup.global.error.sql_failed":
     "준비가 완료되지 않았습니다. 진단 정보를 복사하고 로그를 확인하세요. 문제를 해결한 후 직접 다시 시도하세요. 앱은 자동으로 다시 시도하지 않습니다.",
   "startup.global.error.startup_status_timeout":
-    "시작 상태를 받지 못했습니다. ZCode를 종료하고 다시 여세요. 다시 실패하면 진단 정보를 지원팀에 제공하세요.",
+    "시작 상태를 받지 못했습니다. EZRail를 종료하고 다시 여세요. 다시 실패하면 진단 정보를 지원팀에 제공하세요.",
   "startup.global.error.transport_closed":
-    "준비 프로세스가 종료되었거나 연결이 끊어졌습니다. ZCode를 종료하고 다시 열어 마이그레이션 기록을 다시 확인하세요.",
+    "준비 프로세스가 종료되었거나 연결이 끊어졌습니다. EZRail를 종료하고 다시 열어 마이그레이션 기록을 다시 확인하세요.",
   "startup.global.error.unsupported_runtime":
-    "구성된 에이전트가 스토리지 준비를 지원하지 않습니다. 번들 에이전트를 복원한 후 ZCode를 다시 여세요.",
+    "구성된 에이전트가 스토리지 준비를 지원하지 않습니다. 번들 에이전트를 복원한 후 EZRail를 다시 여세요.",
   "startup.database.checking": "기록 확인 중",
   "startup.database.waiting_for_lock": "다른 창에서 데이터를 준비하기를 기다리는 중",
   "startup.database.migrating": "기록 업그레이드 중",
@@ -1501,14 +1501,14 @@ const koKR: Record<string, string> = {
   "bots.unbindFailed": "봇 바인딩을 해제하지 못했습니다: {error}",
   "bots.deleteFailed": "봇을 삭제하지 못했습니다: {error}",
   // Welcome / Login
-  "welcome.title": "ZCode에 오신 것을 환영합니다",
+  "welcome.title": "EZRail에 오신 것을 환영합니다",
   "welcome.username": "사용자 이름",
   "welcome.password": "비밀번호",
   "welcome.login": "로그인",
   "welcome.loggingIn": "로그인 중...",
   "welcome.loginFailed": "로그인 실패",
-  "login.title": "ZCode에 오신 것을 환영합니다",
-  "login.description": "계정을 연결하여 ZCode 사용을 시작하세요",
+  "login.title": "EZRail에 오신 것을 환영합니다",
+  "login.description": "계정을 연결하여 EZRail 사용을 시작하세요",
   "login.oauth.activeProviderHint":
     "현재 활성 공급자: {provider}. 다시 로그인하면 현재 ID가 대체됩니다.",
   "login.oauth.loadingProviders": "계정 공급자 로드 중...",
@@ -1553,7 +1553,7 @@ const koKR: Record<string, string> = {
   "app.currentTheme": "현재: {theme}",
   "app.login": "연결",
   "app.logout": "연결 해제",
-  "logout.confirm.title": "연결을 해제하고 ZCode를 다시 시작하시겠습니까?",
+  "logout.confirm.title": "연결을 해제하고 EZRail를 다시 시작하시겠습니까?",
   "logout.confirm.descriptionWithRunningSessions":
     "현재 세션 {count}개가 실행 중입니다. 연결을 해제하면 세션이 중단되고 앱이 다시 시작됩니다.",
   "logout.confirm.descriptionDefault":
@@ -2392,7 +2392,7 @@ const koKR: Record<string, string> = {
   "titleBar.menu.view.actualSize": "실제 크기",
   "titleBar.menu.view.zoomIn": "확대",
   "titleBar.menu.view.zoomOut": "축소",
-  "titleBar.menu.help.about": "ZCode 정보",
+  "titleBar.menu.help.about": "EZRail 정보",
   "titleBar.menu.help.checkForUpdates": "업데이트 확인",
   "titleBar.menu.help.feedback": "피드백",
   "sidebar.menu.community": "커뮤니티",

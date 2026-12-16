@@ -676,7 +676,7 @@ const zhCN: Record<string, string> = {
   "startPlan.recommendation.dismiss": "不再提示",
   "occupationOnboarding.stepMode": "UI 模式",
   "occupationOnboarding.modeTitle": "选择适合你的 UI 模式",
-  "occupationOnboarding.modeDescription": "你希望 ZCode 如何呈现工作过程？",
+  "occupationOnboarding.modeDescription": "你希望 EZRail 如何呈现工作过程？",
   "occupationOnboarding.coding": "编程模式",
   "occupationOnboarding.codingDescription":
     "我需要查看代码、命令输出和修改细节，掌握完整的开发过程。",
@@ -740,22 +740,22 @@ const zhCN: Record<string, string> = {
   "plugin.discovery.install": "安装",
   "plugin.discovery.enable": "启用",
 
-  "startup.global.silent": "正在启动 ZCode",
+  "startup.global.silent": "正在启动 EZRail",
   "startup.global.upgrading": "正在升级本地数据",
   "startup.global.initializing": "正在初始化本地数据",
   "startup.global.waiting": "正在等待数据库准备",
   "startup.global.saving": "正在保存更新",
   "startup.global.finishing": "正在完成启动",
   "startup.global.servicesFailed":
-    "本地数据准备已完成，但应用服务启动失败。请复制诊断信息，退出并重新打开 ZCode。",
+    "本地数据准备已完成，但应用服务启动失败。请复制诊断信息，退出并重新打开 EZRail。",
   "startup.global.starting": "正在准备本地数据",
   "startup.global.preparing_host_storage": "正在更新任务索引",
   "startup.global.preparing_session_storage": "正在更新聊天记录",
-  "startup.global.starting_services": "正在启动 ZCode",
+  "startup.global.starting_services": "正在启动 EZRail",
   "startup.global.ready": "本地数据已就绪",
   "startup.global.failed": "无法完成启动准备",
   "startup.global.help":
-    "准备完成后将自动进入 ZCode。历史记录较多时可能需要较长时间，请保持应用运行。",
+    "准备完成后将自动进入 EZRail。历史记录较多时可能需要较长时间，请保持应用运行。",
   "startup.global.diagnostic": "诊断 ID",
   "startup.global.copy": "复制诊断信息",
   "startup.global.exportLogs": "导出日志",
@@ -778,15 +778,15 @@ const zhCN: Record<string, string> = {
   "startup.global.error.open_failed":
     "无法打开数据库。请检查数据目录是否存在且可访问，处理后点击重试。",
   "startup.global.error.lock_timeout":
-    "等待数据库写锁超时。请检查其他 ZCode 或 CLI 进程是否仍在更新数据，待其完成后点击重试。",
+    "等待数据库写锁超时。请检查其他 EZRail 或 CLI 进程是否仍在更新数据，待其完成后点击重试。",
   "startup.global.error.sql_failed":
     "准备过程未完成。请复制诊断信息查看日志，排除问题后手动重试。应用不会自动重试。",
   "startup.global.error.startup_status_timeout":
-    "未能收到启动状态。请退出并重新打开 ZCode；如果仍失败，请提供诊断信息。",
+    "未能收到启动状态。请退出并重新打开 EZRail；如果仍失败，请提供诊断信息。",
   "startup.global.error.transport_closed":
-    "数据准备进程意外退出或连接中断。请退出并重新打开 ZCode，应用会重新检查迁移记录。",
+    "数据准备进程意外退出或连接中断。请退出并重新打开 EZRail，应用会重新检查迁移记录。",
   "startup.global.error.unsupported_runtime":
-    "当前配置的 Agent 不支持独立存储准备。请恢复配套的 Agent 后重新打开 ZCode。",
+    "当前配置的 Agent 不支持独立存储准备。请恢复配套的 Agent 后重新打开 EZRail。",
 
   "startup.database.checking": "正在检查历史数据",
   "startup.database.waiting_for_lock": "数据库正被其他进程使用，正在等待",
@@ -1736,14 +1736,14 @@ const zhCN: Record<string, string> = {
   "bots.deleteFailed": "删除机器人失败：{error}",
 
   // 登录
-  "welcome.title": "Welcome to ZCode",
+  "welcome.title": "Welcome to EZRail",
   "welcome.username": "用户名",
   "welcome.password": "密码",
   "welcome.login": "登录",
   "welcome.loggingIn": "登录中...",
   "welcome.loginFailed": "登录失败",
-  "login.title": "欢迎来到 ZCode",
-  "login.description": "登录 Z.AI，开始使用 ZCode",
+  "login.title": "欢迎来到 EZRail",
+  "login.description": "登录 Z.AI，开始使用 EZRail",
   "login.copyright": "© 2026 北京智谱华章科技股份有限公司",
   "login.agreement.prefix": "登录即表示同意",
   "login.agreement.conjunction": "和",
@@ -1806,7 +1806,7 @@ const zhCN: Record<string, string> = {
   "app.currentTheme": "当前: {theme}",
   "app.login": "连接使用",
   "app.logout": "断开连接",
-  "logout.confirm.title": "断开连接并重启 ZCode？",
+  "logout.confirm.title": "断开连接并重启 EZRail？",
   "logout.confirm.descriptionWithRunningSessions":
     "检测到 {count} 个会话正在运行。断开连接会中断这些会话并重启 App。",
   "logout.confirm.descriptionDefault": "断开连接后会重启 App，之后需要重新连接账号。",
@@ -2607,7 +2607,7 @@ const zhCN: Record<string, string> = {
   "titleBar.menu.view.actualSize": "实际大小",
   "titleBar.menu.view.zoomIn": "放大",
   "titleBar.menu.view.zoomOut": "缩小",
-  "titleBar.menu.help.about": "关于 ZCode",
+  "titleBar.menu.help.about": "关于 EZRail",
   "titleBar.menu.help.checkForUpdates": "检查更新",
   "titleBar.menu.help.feedback": "问题上报",
   "sidebar.menu.community": "用户社群",

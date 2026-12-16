@@ -521,7 +521,7 @@ const jaJP: Record<string, string> = {
   "startPlan.recommendation.dismiss": "今後表示しない",
   "occupationOnboarding.stepMode": "UI モード",
   "occupationOnboarding.modeTitle": "UI モードを選択",
-  "occupationOnboarding.modeDescription": "ZCode の作業内容をどのように表示しますか？",
+  "occupationOnboarding.modeDescription": "EZRail の作業内容をどのように表示しますか？",
   "occupationOnboarding.coding": "コーディングモード",
   "occupationOnboarding.codingDescription":
     "開発の過程で、コード、コマンド出力、変更の詳細を確認したい。",
@@ -579,22 +579,22 @@ const jaJP: Record<string, string> = {
   "occupationOnboarding.suggestionsDescription":
     "新しい会話で提案を表示します。クリックすると入力欄に入力されます。",
   "occupationOnboarding.close": "オンボーディングを終了",
-  "startup.global.silent": "ZCode を起動中",
+  "startup.global.silent": "EZRail を起動中",
   "startup.global.upgrading": "ローカルデータをアップグレード中",
   "startup.global.initializing": "ローカルデータを初期化中",
   "startup.global.waiting": "データベースの準備を待っています",
   "startup.global.saving": "更新を保存中",
   "startup.global.finishing": "起動処理を完了中",
   "startup.global.servicesFailed":
-    "ローカルデータの準備はできましたが、アプリのサービスを起動できませんでした。診断情報をコピーしてから、ZCode を終了して再度開いてください。",
+    "ローカルデータの準備はできましたが、アプリのサービスを起動できませんでした。診断情報をコピーしてから、EZRail を終了して再度開いてください。",
   "startup.global.starting": "ローカルデータを準備中",
   "startup.global.preparing_host_storage": "タスクのインデックスを準備中",
   "startup.global.preparing_session_storage": "チャット履歴を準備中",
-  "startup.global.starting_services": "ZCode を起動中",
+  "startup.global.starting_services": "EZRail を起動中",
   "startup.global.ready": "ローカルデータの準備ができました",
   "startup.global.failed": "起動の準備に失敗しました",
   "startup.global.help":
-    "準備が完了すると ZCode が開きます。履歴が多い場合は時間がかかることがあります。アプリを起動したままにしてください。",
+    "準備が完了すると EZRail が開きます。履歴が多い場合は時間がかかることがあります。アプリを起動したままにしてください。",
   "startup.global.diagnostic": "診断 ID",
   "startup.global.copy": "診断情報をコピー",
   "startup.global.exportLogs": "ログをエクスポート",
@@ -619,15 +619,15 @@ const jaJP: Record<string, string> = {
   "startup.global.error.open_failed":
     "データベースを開けませんでした。データディレクトリが存在しアクセス可能であることを確認してから再試行してください。",
   "startup.global.error.lock_timeout":
-    "データベースの書き込みロックの待機がタイムアウトしました。別の ZCode または CLI プロセスがデータを更新している可能性があります。完了してから再試行してください。",
+    "データベースの書き込みロックの待機がタイムアウトしました。別の EZRail または CLI プロセスがデータを更新している可能性があります。完了してから再試行してください。",
   "startup.global.error.sql_failed":
     "準備が完了しませんでした。診断情報をコピーしてログを確認し、問題を解決してから手動で再試行してください。アプリは自動では再試行しません。",
   "startup.global.error.startup_status_timeout":
-    "起動ステータスを受信できませんでした。ZCode を終了して再度開いてください。再び失敗する場合は、診断情報をサポートに提供してください。",
+    "起動ステータスを受信できませんでした。EZRail を終了して再度開いてください。再び失敗する場合は、診断情報をサポートに提供してください。",
   "startup.global.error.transport_closed":
-    "準備プロセスが終了したか、接続が切れました。ZCode を終了して再度開き、移行記録をもう一度確認してください。",
+    "準備プロセスが終了したか、接続が切れました。EZRail を終了して再度開き、移行記録をもう一度確認してください。",
   "startup.global.error.unsupported_runtime":
-    "構成されているエージェントはストレージの準備に対応していません。同梱のエージェントに戻してから、ZCode を再度開いてください。",
+    "構成されているエージェントはストレージの準備に対応していません。同梱のエージェントに戻してから、EZRail を再度開いてください。",
 
   "startup.database.checking": "履歴を確認中",
   "startup.database.waiting_for_lock": "別のウィンドウでのデータ準備を待っています",
@@ -1553,14 +1553,14 @@ const jaJP: Record<string, string> = {
   "bots.deleteFailed": "ボットを削除できませんでした: {error}",
 
   // Welcome / Login
-  "welcome.title": "ZCode へようこそ",
+  "welcome.title": "EZRail へようこそ",
   "welcome.username": "ユーザー名",
   "welcome.password": "パスワード",
   "welcome.login": "サインイン",
   "welcome.loggingIn": "サインイン中...",
   "welcome.loginFailed": "サインインに失敗しました",
-  "login.title": "ZCode へようこそ",
-  "login.description": "アカウントを接続して ZCode を使い始めましょう",
+  "login.title": "EZRail へようこそ",
+  "login.description": "アカウントを接続して EZRail を使い始めましょう",
   "login.oauth.activeProviderHint":
     "現在のプロバイダー: {provider}。再度サインインすると現在の ID が置き換えられます。",
   "login.oauth.loadingProviders": "アカウントプロバイダーを読み込み中...",
@@ -1608,7 +1608,7 @@ const jaJP: Record<string, string> = {
   "app.currentTheme": "現在: {theme}",
   "app.login": "接続",
   "app.logout": "接続を解除",
-  "logout.confirm.title": "接続を解除して ZCode を再起動しますか？",
+  "logout.confirm.title": "接続を解除して EZRail を再起動しますか？",
   "logout.confirm.descriptionWithRunningSessions":
     "現在 {count} 件のセッションが実行中です。接続を解除するとそれらは中断され、アプリが再起動します。",
   "logout.confirm.descriptionDefault":
@@ -2459,7 +2459,7 @@ const jaJP: Record<string, string> = {
   "titleBar.menu.view.actualSize": "実際のサイズ",
   "titleBar.menu.view.zoomIn": "拡大",
   "titleBar.menu.view.zoomOut": "縮小",
-  "titleBar.menu.help.about": "ZCode について",
+  "titleBar.menu.help.about": "EZRail について",
   "titleBar.menu.help.checkForUpdates": "アップデートを確認",
   "titleBar.menu.help.feedback": "フィードバック",
   "sidebar.menu.community": "コミュニティ",
